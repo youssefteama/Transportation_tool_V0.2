@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+instance/
+uploads/
+*.db
+.env
+.venv
+env/
+venv/
+ENV/
+*.xlsx
+.DS_Store

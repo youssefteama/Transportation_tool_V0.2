@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Optimizer & Clustering</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Employee Transportation Optimizer</h1>
+
+    <div id="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <section class="card">
+        <h2>1. Upload Default Employee Schedule</h2>
+        <form action="{{ url_for('upload_excel') }}" method="post" enctype="multipart/form-data">
+            <label for="employee_excel">Upload Excel File (.xlsx):</label>
+            <input type="file" id="employee_excel" name="employee_excel" accept=".xlsx" required>
+            <button type="submit">Upload & Process</button>
+        </form>
+        <p><i>Upload replaces existing base data. Ensure columns: emp_id, name, latitude, longitude, monday, tuesday, ..., sunday (Yes/No), shift_time.</i></p>
+    </section>
+
+    <section class="card">
+        <h2>2. Dynamic Adjustments</h2>
+        <div class="form-container">
+            <form id="request-car-form">
+                <h3>Request Car</h3>
+                <label for="req-emp-id">Employee ID:</label>
+                <input type="text" id="req-emp-id" name="emp_id" required>
+
+                <label for="req-location">Location:</label>
+                <input type="text" id="req-location" name="location" required placeholder="Enter your location">
+
+                <div class="checkbox-group">
+                    <label>Select Days:</label>
+                    <div class="checkbox-container">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="days" value="monday"> Monday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="days" value="tuesday"> Tuesday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="days" value="wednesday"> Wednesday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="days" value="thursday"> Thursday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="days" value="friday"> Friday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="days" value="saturday"> Saturday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="days" value="sunday"> Sunday
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="req-shift-time">Shift Time:</label>
+                    <select id="req-shift-time" name="shift_time" required>
+                        <option value="">Select a shift time</option>
+                        <option value="3 PM - 12 AM">3 PM - 12 AM</option>
+                        <option value="6 PM - 3 AM">6 PM - 3 AM</option>
+                        <option value="Emergency Car (NOW)">Emergency Car (NOW)</option>
+                    </select>
+                </div>
+
+                <button type="submit">Request Car</button>
+            </form>
+
+            <form id="cancel-car-form">
+                <h3>Cancel Car</h3>
+                <label for="cancel-emp-id">Employee ID:</label>
+                <input type="text" id="cancel-emp-id" name="emp_id" required>
+
+                <div class="checkbox-group">
+                    <label>Select Days:</label>
+                    <div class="checkbox-container">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="days" value="monday"> Monday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="days" value="tuesday"> Tuesday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="days" value="wednesday"> Wednesday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="days" value="thursday"> Thursday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="days" value="friday"> Friday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="days" value="saturday"> Saturday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="days" value="sunday"> Sunday
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cancel-shift-time">Shift Time:</label>
+                    <select id="cancel-shift-time" name="shift_time" required>
+                        <option value="">Select a shift time</option>
+                        <option value="3 PM - 12 AM">3 PM - 12 AM</option>
+                        <option value="6 PM - 3 AM">6 PM - 3 AM</option>
+                    </select>
+                </div>
+
+                <button type="submit">Cancel Car</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>3. Generate Optimized Assignments</h2>
+        <button id="run-clustering-button">Run Clustering & Generate Report</button>
+        <div id="clustering-status"></div>
+        <div id="download-link-container" style="margin-top: 10px;"></div>
+    </section>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

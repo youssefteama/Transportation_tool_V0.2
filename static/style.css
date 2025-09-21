@@ -1,0 +1,264 @@
+/* static/style.css */
+body {
+    font-family: sans-serif;
+    line-height: 1.6;
+    margin: 20px;
+    background-color: #f4f4f4;
+}
+
+h1, h2, h3 {
+    color: #333;
+}
+
+.card {
+    background-color: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.form-container {
+    display: flex;
+    gap: 30px; /* Space between forms */
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Space between form elements */
+    flex: 1; /* Allow forms to grow */
+    min-width: 250px; /* Minimum width before wrapping */
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: -5px; /* Reduce space below label */
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"],
+select,
+button {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+#run-clustering-button {
+    background-color: #28a745;
+}
+ #run-clustering-button:hover {
+    background-color: #218838;
+}
+
+/* Flash Messages Styling */
+#flash-messages {
+    margin-bottom: 15px;
+}
+.flash {
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+}
+.flash.success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+.flash.error {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+.flash.warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+#clustering-status, #download-link-container {
+    margin-top: 15px;
+    font-weight: bold;
+}
+#clustering-status.success { color: green; }
+#clustering-status.error { color: red; }
+#clustering-status.processing { color: orange; }
+
+a.download-button {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #17a2b8;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+a.download-button:hover {
+     background-color: #117a8b;
+}
+
+i {
+    font-size: 0.9em;
+    color: #555;
+}
+
+/* Checkbox Group Styles */
+.checkbox-group {
+    margin: 15px 0;
+}
+
+.checkbox-group > label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.checkbox-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #fff;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 3px;
+    transition: background-color 0.2s;
+}
+
+.checkbox-label:hover {
+    background-color: #f0f0f0;
+}
+
+.checkbox-label input[type="checkbox"] {
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Make sure the checkbox group fits well in the form */
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.form-container form h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 18px;
+}
+
+/* Form field styles */
+input[type="text"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: #4a90e2;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+input[type="text"]::placeholder {
+    color: #999;
+}
+
+/* Improve button styles */
+button[type="submit"] {
+    background-color: #4a90e2;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    background-color: #357abd;
+}
+
+select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+    background-color: white;
+    cursor: pointer;
+}
+
+select:focus {
+    border-color: #4a90e2;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+select:required:invalid {
+    color: #666;
+}
+
+option[value=""][disabled] {
+    display: none;
+}
+
+option {
+    color: #333;
+}
+
+/* Emergency car option styling */
+select option[value="Emergency Car (NOW)"] {
+    background-color: #fff3cd;
+    color: #856404;
+    font-weight: bold;
+}
+
+/* Add a visual indicator for emergency option */
+select option[value="Emergency Car (NOW)"]::before {
+    content: "⚠️ ";
+}
+
+/* Highlight the emergency option when selected */
+select:focus option[value="Emergency Car (NOW)"]:checked {
+    background-color: #fff3cd;
+    color: #856404;
+    font-weight: bold;
+}
